@@ -42,7 +42,7 @@ public class PaymentService {
 		
 		if(event.totalAmount().compareTo(LIMIT)>0) {
 			payment.setStatus(PaymentStatus.FAILED);
-			payment.setReason("Amount exceeds the payment limit of"+LIMIT);
+			payment.setReason("Amount exceeds the payment limit of " + LIMIT);
 			
 		}else {
 			payment.setStatus(PaymentStatus.COMPLETED);
