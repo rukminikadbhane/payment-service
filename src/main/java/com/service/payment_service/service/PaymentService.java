@@ -2,6 +2,7 @@ package com.service.payment_service.service;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,9 +31,10 @@ public class PaymentService {
 	/** Returns the saved payment, or null if this order was already processed */
 	@Transactional
 	public Payment process(OrderCreatedEvent event) {
-		if(repository.existsByOrderId(event.orderId())) {
-			log.warn("Payment for order {} already exists, skipping", event.orderId());
-			return null;
+		Optional<Payment>existing=repository.findByOrderId(event.orderId());
+		if(existing.isPresent()) {
+			log.warn("Order {} was already processed, returning the stored result", event.orderId());
+			return existing.get();
 		}
 		Payment payment=new Payment();
 		payment.setOrderId(event.orderId());
